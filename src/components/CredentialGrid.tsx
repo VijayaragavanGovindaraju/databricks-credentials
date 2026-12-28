@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, SearchX } from 'lucide-react';
 import { TOTAL_CREDENTIALS_COUNT, type Credential } from '../data/credentials';
+import { BadgeImage } from './BadgeImage';
 
 interface CredentialGridProps {
   credentials: Credential[];
@@ -112,8 +113,21 @@ export function CredentialGrid({
                 </span>
               </div>
 
+              {/* Official Accredible Badge Showcase */}
+              <div className="mt-3.5 flex h-[128px] w-full items-center justify-center rounded-lg border border-[#F3F4F6] bg-[#F8F9FA]/70 p-2.5 transition-colors duration-200 group-hover:border-[#E5E7EB] group-hover:bg-[#F8F9FA]">
+                <BadgeImage
+                  src={cred.imageUrl}
+                  alt={`${cred.title} official Databricks badge`}
+                  loading="lazy"
+                  fallbackLabel={cred.type}
+                  fallbackIconClassName="h-7 w-7 text-[#9CA3AF]"
+                  fallbackClassName="flex h-full w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-[#D1D5DB] bg-white/80 text-[#6B7280]"
+                  imgClassName="max-h-full max-w-full object-contain drop-shadow-[0_6px_12px_rgba(27,49,57,0.14)] transition-transform duration-200 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+
               {/* Title */}
-              <h3 className="mt-3.5 text-[15.5px] font-semibold leading-snug tracking-[-0.012em] text-[#1B3139] transition-colors duration-150 group-hover:text-[#FF3621]">
+              <h3 className="mt-3.5 text-[15px] font-semibold leading-snug tracking-[-0.012em] text-[#1B3139] transition-colors duration-150 group-hover:text-[#FF3621]">
                 {cred.title}
               </h3>
 

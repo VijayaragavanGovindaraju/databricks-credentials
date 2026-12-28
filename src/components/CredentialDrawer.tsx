@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { PILLAR_MAP, type Credential } from '../data/credentials';
+import { BadgeImage } from './BadgeImage';
 import { PillarIcon } from './PillarIcon';
 
 interface CredentialDrawerProps {
@@ -144,9 +145,22 @@ export function CredentialDrawer({
                       </span>
                     </div>
 
+                    {/* Large Official Accredible Badge Preview */}
+                    <div className="mt-4 flex h-[228px] w-full items-center justify-center rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
+                      <BadgeImage
+                        src={credential.imageUrl}
+                        alt={`${credential.title} official Databricks badge`}
+                        loading="lazy"
+                        fallbackLabel={credential.type}
+                        fallbackIconClassName="h-12 w-12 text-[#9CA3AF]"
+                        fallbackClassName="flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#D1D5DB] bg-white/80 text-[#6B7280]"
+                        imgClassName="max-h-full max-w-full object-contain drop-shadow-[0_12px_22px_rgba(27,49,57,0.18)]"
+                      />
+                    </div>
+
                     <h2
                       id="credential-drawer-title"
-                      className="mt-4 text-2xl font-bold leading-snug tracking-[-0.02em] text-[#1B3139]"
+                      className="mt-5 text-2xl font-bold leading-snug tracking-[-0.02em] text-[#1B3139]"
                     >
                       {credential.title}
                     </h2>
